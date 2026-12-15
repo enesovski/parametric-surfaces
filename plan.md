@@ -8,6 +8,7 @@
 | Gerçekçi teknik | **Parametrik Doku Eşleme (Texture Mapping)** | (η, ω) parametreleri doğrudan (u, v) olur; 30 puanı en güvenli alan yol. Zaman kalırsa ek olarak Bump Mapping |
 | API | **WebGL2** (`#version 300 es`) | 32-bit indeks desteği hazır, GLSL daha temiz |
 | Kütüphane | Yok. Matris/vektör fonksiyonları `math.js` içinde kendimiz yazıyoruz | "DO NOT use third-party wrappers" kuralı |
+| Kod dili | **İngilizce** (değişken/fonksiyon adları, yorumlar, commit mesajları, README) | |
 | Çalıştırma | `python3 -m http.server` ile `index.html` | Doku resmi yüklemek için yerel sunucu gerekir |
 
 ---

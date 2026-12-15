@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-CS465 (Bilkent) Assignment 3: a WebGL app that renders superquadric **ellipsoid** and **toroid** surfaces in wireframe, Gouraud and Phong modes, with interactive size/shape controls, mouse camera (orbit/pan/zoom) and **parametric texture mapping**. Two-person team; the full work split, timeline and math are in `plan.md` — read it before making changes. The user writes in Turkish.
+CS465 (Bilkent) Assignment 3: a WebGL app that renders superquadric **ellipsoid** and **toroid** surfaces in wireframe, Gouraud and Phong modes, with interactive size/shape controls, mouse camera (orbit/pan/zoom) and **parametric texture mapping**. Two-person team; the full work split, timeline and math are in `plan.md` — read it before making changes.
+
+**Language:** the user writes in Turkish, but all code — identifiers, comments, commit messages, README — is written in **English**.
 
 ## Hard constraints (from the assignment)
 
