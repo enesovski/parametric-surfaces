@@ -56,6 +56,7 @@ Bu sözleşme Faz 0'da kesinleşir. İki taraf da buna göre kod yazar; diğerin
  */
 generateEllipsoid({ a1, a2, a3, e1, e2, uSegments, vSegments }) → Mesh
 generateToroid   ({ a1, a2, a3, e1, e2, alpha, uSegments, vSegments }) → Mesh
+buildMesh(state) → Mesh   // bounding box → a1,a2,a3 dönüşümü burada; main.js sadece bunu çağırır
 ```
 
 ### 2.2 Renderer (B sağlar → main.js kullanır)
@@ -64,9 +65,9 @@ const renderer = createRenderer(gl);
 renderer.setMesh(mesh);           // parametre değişince yeniden çağrılır
 renderer.draw({
   mode: 'wireframe' | 'gouraud' | 'phong',
-  useTexture: boolean,
+  useTexture: boolean, texture: string, textureRepeat: number,
   view: mat4, projection: mat4, model: mat4,
-  light:    { position: [x,y,z], ambient: [r,g,b], diffuse: [r,g,b], specular: [r,g,b] },
+  light:    { position: [x,y,z] /* dünya uzayı */, ambient: [r,g,b], diffuse: [r,g,b], specular: [r,g,b] },
   material: { ambient: [r,g,b], diffuse: [r,g,b], specular: [r,g,b], shininess: number },
 });
 ```
@@ -80,18 +81,19 @@ camera.reset()
 ```
 
 ### 2.4 UI durumu (A sağlar)
+`state` nesnesinin tamamı ve varsayılan değerleri `js/main.js` içinde tanımlı (nesne, boyut, şekil, çözünürlük, mod, doku, ışık, malzeme).
 ```js
-const state = {
-  object: 'ellipsoid' | 'toroid',
-  size:  { x, y, z },          // bounding box (tam genişlikler)
-  shape: { e1, e2, alpha },    // alpha sadece toroid
-  resolution: { u, v },
-  mode: 'wireframe' | 'gouraud' | 'phong',
-  useTexture: boolean,
-  textureName: string,
-};
-initUI(state, onChange);       // onChange(geometryChanged: boolean)
+initUI(state, container, onChange);   // onChange(geometryChanged: boolean)
 ```
+
+### 2.5 Ortak kararlar
+- **Eksen:** Mesh nesne uzayında **+z yukarı** üretilir (formüllerle birebir). `main.js` içindeki model matrisi (x etrafında −90°) nesneyi **+y yukarı** dünyaya çevirir. Kamera standart `up = (0,1,0)` kullanır.
+- **Ölçek:** Varsayılan bounding box 2×2×2, nesne orijinde. Başlangıç kamerası ~5 birim uzakta.
+- **Işık konumu:** dünya uzayında.
+- **UI sahibi:** Bütün kontroller `ui.js`'de (A). B yeni bir ayara ihtiyaç duyarsa alanı `main.js`'teki `state`'e ekler ve A'dan kontrolü ister.
+- **Matrisler:** `Float32Array(16)`, sütun-öncelikli (column-major); `gl.uniformMatrix4fv(loc, false, m)` ile doğrudan gönderilir.
+- **Kod stili:** ES modules, dosya adları kebab-case, fonksiyonlar camelCase. Her dosyanın başında `OWNER: A/B` yazar.
+- **Geçici mesh:** `superquadric.js` şimdilik düz bir elipsoid döndürüyor (doğru normal + UV ile); B gerçek geometriyi beklemeden bununla çalışabilir.
 
 ---
 

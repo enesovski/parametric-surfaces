@@ -33,6 +33,10 @@ Plain ES modules under `js/`, split by owner so the two students can work in par
 - **Rendering (Person B):** `renderer.js` (`createRenderer(gl)` → `setMesh`, `draw({mode, useTexture, view, projection, model, light, material})`), `shaders.js`, `gl-utils.js`, `camera.js` (`createCamera(canvas)` → view/projection matrices), `texture.js`.
 - **Shared:** `math.js` (mat4/vec3) and `main.js`, which wires state → mesh generation → renderer each frame. Regenerate the mesh only when geometry parameters change.
 
+Every file starts with an `OWNER: A` / `OWNER: B` header; only touch the other person's files when asked. `state` (all user-controllable values and defaults) is defined in `main.js`; all controls live in `ui.js`.
+
+Conventions: matrices are column-major `Float32Array(16)` (`math.js`). Meshes are generated in object space with **+z up** (as in the formulas); `main.js`'s model matrix rotates them to the **+y-up** world the camera uses. Light position is in world space.
+
 These interfaces are the contract between the two halves (defined in `plan.md` §2); changing a signature requires updating both sides.
 
 ## Geometry gotchas
