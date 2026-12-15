@@ -68,9 +68,37 @@ export function generateEllipsoid({ a1, a2, a3, e1, e2, uSegments, vSegments }) 
   });
 }
 
-// TODO(A): real superquadric toroid. Temporary: returns an ellipsoid so the app keeps working.
-export function generateToroid({ a1, a2, a3, e1, e2, uSegments, vSegments }) {
-  return generateEllipsoid({ a1, a2, a3, e1, e2, uSegments, vSegments });
+// Superquadric toroid.
+//   eta   in [-PI, PI]  (around the tube, controls the tube's cross-section with e1)
+//   omega in [-PI, PI]  (around z,        controls the ring's shape with e2)
+//
+//   x = a1 * (alpha + cos(eta)^e1) * cos(omega)^e2
+//   y = a2 * (alpha + cos(eta)^e1) * sin(omega)^e2
+//   z = a3 * sin(eta)^e1
+//
+// alpha > 1 is the ring radius relative to the tube radius; alpha <= 1 closes the hole and the
+// surface intersects itself. The x/y extent is 2 * a * (alpha + 1) (see buildMesh).
+//
+// The normal has the same formula as the ellipsoid's: the only difference in the tangent vectors
+// is the factor (alpha + cos(eta)^e1) > 0 on dP/domega, which changes their length but not the
+// direction of their cross product. On the inner side cos(eta) < 0, so the normal correctly
+// points toward the z axis.
+export function generateToroid({ a1, a2, a3, e1, e2, alpha, uSegments, vSegments }) {
+  return buildParametricGrid({
+    uSegments,
+    vSegments,
+    etaMin: -Math.PI,
+    etaMax: Math.PI,
+    point(eta, omega) {
+      const r = alpha + spow(Math.cos(eta), e1);
+      return [
+        a1 * r * spow(Math.cos(omega), e2),
+        a2 * r * spow(Math.sin(omega), e2),
+        a3 * spow(Math.sin(eta), e1),
+      ];
+    },
+    normal: (eta, omega) => superquadricNormal(eta, omega, a1, a2, a3, e1, e2),
+  });
 }
 
 // Barr's surface normal (same form for the ellipsoid and the toroid):
@@ -166,6 +194,7 @@ function buildParametricGrid({
 
 // Normalizes n; if it is zero or not finite (should not happen, but a NaN normal turns a whole
 // triangle black), falls back to the direction from the origin to the point.
+// (Rough for the toroid's inner side, but only ever used as a last resort.)
 function normalizeOrFallback(n, p) {
   let len = Math.hypot(n[0], n[1], n[2]);
   if (Number.isFinite(len) && len > 0) return [n[0] / len, n[1] / len, n[2] / len];
