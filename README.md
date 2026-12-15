@@ -24,7 +24,7 @@ Open [the viewer](http://127.0.0.1:8000/) in a browser with WebGL2 enabled. Use 
 | Bounding box | Set full object-space dimensions. Z is the vertical dimension after the model rotation. |
 | Mesh resolution | Set the number of U and V segments. More segments give a smoother approximation. |
 | Left drag | Orbit around the current target. Drag downward to see the ring from above. |
-| Right drag or Shift + left drag | Pan in the camera plane. |
+| Middle drag (press the wheel) or Shift + left drag | Pan in the camera plane. |
 | Wheel | Zoom in or out. |
 | Double-click the canvas | Reset only the camera. |
 | Reset settings | Restore the original surface, material and texture settings while keeping the camera. |

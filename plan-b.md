@@ -32,7 +32,7 @@ Süreler A'nın kodunu bekleme süresini içermez. Her adımı ayrı bir commit 
 **Dosya** · [camera.js](js/camera.js)
 
 - [x] `createCamera(canvas)` içinde hedef, yaw, pitch ve uzaklığı sakla. Başlangıçta mevcut `eye = [0, 1.5, 5]` ve orijindeki hedefi koru. `reset()` ve canvas üzerinde çift tıklama bunları geri yüklesin. `getViewMatrix()` için `mat4.lookAt`, projeksiyon için mevcut 45° görüş açısı ve güncel en-boy oranını kullan.
-- [x] Sol sürüklemeyle hedef çevresinde döndür. Pitch'i ±89° ile sınırla. Sağ veya Shift + sol sürüklemede hedefi kameranın sağ ve yukarı vektörleri boyunca kaydır. Kaydırma hızını uzaklık ve canvas'ın CSS yüksekliğine göre ayarla.
+- [x] Sol sürüklemeyle hedef çevresinde döndür. Pitch'i ±89° ile sınırla. Orta tuş veya Shift + sol tuş ile sürüklemede hedefi kameranın sağ ve yukarı vektörleri boyunca kaydır. Kaydırma hızını uzaklık ve canvas'ın CSS yüksekliğine göre ayarla.
 - [x] Tekerlekle uzaklığı çarpanla değiştir ve sınırla. Başlangıç için 1,5–30 aralığını dene. Canvas üzerinde sağ tık menüsünü ve tekerlekle sayfa kaymasını önle. Pointer capture kullan, bırakma ve iptal olaylarında sürüklemeyi bitir.
 
 **Bittiğini nasıl anlarsın?** Önce kaydır, sonra döndür. Kamera yeni hedef etrafında dönmeli. Uç açılarda görüntü ters dönmemeli. Canvas dışında bırakınca sürükleme durmalı. Yakınlaşma, uzaklaşma ve pencere boyutu değişimi üç modda da çalışmalı. `camera.reset()` başlangıç görünümünü geri getirmeli. Dünya ışığı kamera ile taşınmamalı. `setMesh` üzerine konan kesme noktası kamera hareketinde tetiklenmemeli.

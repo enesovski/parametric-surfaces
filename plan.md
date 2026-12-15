@@ -31,7 +31,7 @@
 | `js/gl-utils.js` | Shader derleme, program bağlama, buffer/VAO oluşturma |
 | `js/shaders.js` | Wireframe, Gouraud (aydınlatma vertex shader'da), Phong (aydınlatma fragment shader'da) shader'ları |
 | `js/renderer.js` | Mesh'i GPU'ya yükleme, moda göre çizim, uniform ayarlama |
-| `js/camera.js` | Fare ile döndürme (orbit), sağ tık/shift ile kaydırma (pan), tekerlek ile yakınlaştırma (zoom) |
+| `js/camera.js` | Fare ile döndürme (orbit), orta tuş veya Shift + sol tuş ile kaydırma (pan), tekerlek ile yakınlaştırma (zoom) |
 | `js/texture.js` | Doku yükleme, prosedürel dama tahtası dokusu, mipmap/wrap ayarları |
 | `textures/` | Kullanılacak resimler |
 
@@ -176,7 +176,7 @@ Bounding box: x genişliği `2·a1·(α+1)` olduğu için `a1 = size.x / (2(α+1
 
 ### 4.7 Kamera (B) — tam puan için fare şart
 - Sol tık sürükle → orbit (yaw/pitch, pitch'i ±89° ile sınırla)
-- Sağ tık veya Shift + sürükle → pan (hedef noktayı kameranın sağ/yukarı vektörlerinde kaydır)
+- Orta tuş veya Shift + sol tuş ile sürükle → pan (hedef noktayı kameranın sağ/yukarı vektörlerinde kaydır)
 - Tekerlek → zoom (yarıçapı çarpanla değiştir, min/max sınırı)
 - Klavye kısayolları ek olarak eklenebilir; **sadece slider/klavye olursa 5 puan**.
 

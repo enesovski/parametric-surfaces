@@ -28,7 +28,7 @@ export function initUI(state, container, onChange) {
     <fieldset id="size"><legend>Bounding box</legend></fieldset>
     <fieldset id="resolution"><legend>Mesh resolution</legend></fieldset>
     <button type="reset">Reset settings</button>
-    <p class="camera-hint">Drag to orbit · Shift + drag to pan<br>
+    <p class="camera-hint">Left drag to orbit · Middle drag to pan<br>
       Scroll to zoom · Double-click to reset view</p>`;
   container.append(form);
 

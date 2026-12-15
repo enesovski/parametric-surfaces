@@ -57,13 +57,15 @@ export function createCamera(canvas) {
   }
 
   canvas.addEventListener('pointerdown', (event) => {
-    if (drag || (event.button !== 0 && event.button !== 2)) return;
+    const middle = event.button === 1;
+    if (drag || (event.button !== 0 && !middle)) return;
+    if (middle) event.preventDefault(); // Suppress browser autoscroll.
     canvas.setPointerCapture(event.pointerId);
     drag = {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      pan: event.button === 2 || event.shiftKey,
+      pan: middle || event.shiftKey,
     };
     canvas.style.cursor = 'grabbing';
   });
