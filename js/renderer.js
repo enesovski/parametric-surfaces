@@ -15,6 +15,7 @@
 import { createProgram } from './gl-utils.js';
 import { mat3, mat4 } from './math.js';
 import { SHADERS } from './shaders.js';
+import { createCheckerTexture, loadImageTexture } from './texture.js';
 
 function prepareProgram(gl, { vertex, fragment }) {
   const program = createProgram(gl, vertex, fragment);
@@ -52,6 +53,12 @@ export function createRenderer(gl) {
   for (const [mode, sources] of Object.entries(SHADERS)) {
     programs[mode] = prepareProgram(gl, sources);
   }
+
+  // Keep a complete texture bound even while the local image is loading.
+  const textures = { checker: createCheckerTexture(gl) };
+  loadImageTexture(gl, new URL('../textures/brick.svg', import.meta.url))
+    .then((brick) => { textures.brick = brick; })
+    .catch((error) => console.warn('Brick texture unavailable. Using checker.', error));
 
   // Attribute locations match the explicit layout qualifiers in shaders.js.
   const attributes = [
@@ -95,7 +102,7 @@ export function createRenderer(gl) {
       gl.bindVertexArray(null);
     },
 
-    draw({ mode, model, view, projection, light, material }) {
+    draw({ mode, model, view, projection, light, material, useTexture = false, texture, textureRepeat = 1 }) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const { program, uniforms } = programs[mode];
       const batch = mode === 'wireframe' ? lines : triangles;
@@ -105,6 +112,11 @@ export function createRenderer(gl) {
       gl.uniformMatrix4fv(uniforms.uProjection, false, projection);
       if (batch === triangles) {
         setLighting(gl, uniforms, modelView, view, light, material);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[texture] ?? textures.checker);
+        gl.uniform1i(uniforms.uTex, 0);
+        gl.uniform1i(uniforms.uUseTexture, useTexture);
+        gl.uniform1f(uniforms.uRepeat, textureRepeat);
       }
       gl.bindVertexArray(batch.vao);
       gl.drawElements(batch.primitive, batch.count, gl.UNSIGNED_INT, 0);

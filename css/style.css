@@ -127,6 +127,41 @@ body {
   margin-top: 7px;
 }
 
+#texture legend label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+#useTexture {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+
+#texture:disabled > :not(legend) {
+  display: none;
+}
+
+#texture .choices span::before {
+  content: "";
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+input[value="checker"] + span::before {
+  background: repeating-conic-gradient(#fff9e8 0 25%, #2a4a6a 25% 50%) 0 0 / 8px 8px;
+}
+
+input[value="brick"] + span::before {
+  background:
+    linear-gradient(#f1c2a6 1px, transparent 1px) 0 0 / 100% 4px,
+    conic-gradient(at 1px 4px, transparent 0 75%, #f1c2a6 0) 0 0 / 8px 8px,
+    conic-gradient(at 1px 4px, transparent 0 75%, #f1c2a6 0) 4px 4px / 8px 8px #bb5835;
+}
+
 .slider input {
   width: 100%;
   min-width: 0;

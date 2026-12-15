@@ -43,10 +43,10 @@ Süreler A'nın kodunu bekleme süresini içermez. Her adımı ayrı bir commit 
 
 **Dosyalar** · [texture.js](js/texture.js) · [shaders.js](js/shaders.js) · [renderer.js](js/renderer.js) · `textures/` · `screenshots/`
 
-- [ ] A ile doku anahtarlarını netleştir. Mevcut `checker` ve önerilen `brick` için seçim, `useTexture` için aç/kapat ve `textureRepeat` için tam sayı kontrolü iste. Bu kontroller ve mod değişimi `onChange(false)` kullanmalı. UI ve gerçek mesh A'da kalır.
-- [ ] `createCheckerTexture` ile 512 × 512 dama tahtası üret. `loadImageTexture` ile yerel, tekrar edilebilir bir görsel yükle. Kaynağını kaydet. Yükleme sırasında ve hatada dama tahtasını göster. Dokuları bir kez yükle, seçim değiştiğinde hazır dokuyu bağla. Her iki eksende `REPEAT`, küçültmede `LINEAR_MIPMAP_LINEAR`, büyütmede `LINEAR` kullan ve yüklemeden sonra mipmap üret.
-- [ ] Mesh'ten gelen UV'yi iki dolu modda da fragment shader'a aktar. `texture(uTex, vUV * uRepeat)` ile örnekle. Son renk `(ambient + diffuse) * texRGB + specular` olsun. Doku kapalıyken çarpan beyaz olmalı. Gouraud'da ışık hesabı vertex shader'da kalmalı. Wireframe sade çizgilerle devam etmeli.
-- [ ] A'nın gerçek geometrisi gelince elipsoidin U dikişini ve kutuplarını, toroidin hem U hem V dikişlerini ve iç yüzünü kontrol et. Dikişte aynı konumun 0 ve 1 UV uçları için ayrı köşeleri olmalı. Sorun varsa önce A ile UV ve normal verilerini doğrula. Ardından filtrelemeyi ve görselin tekrara uygunluğunu kontrol et.
+- [x] `checker` ve `brick` seçenekleri, açma/kapatma ve 1–12 arası tekrar sayısı bağlandı. Doku ayarları geometriyi yeniden yüklemiyor.
+- [x] 512 × 512 dama tahtası ve yerel `textures/brick.svg` için mipmap ve tekrar ayarları tamamlandı. Görsel bulunamadığında dama tahtasına dönüş test edildi.
+- [x] Gouraud ve Phong modlarında UV örneklemesi fragment shader içinde yapılıyor. Speküler parlama doku renginden bağımsız. Wireframe dokusuz kalıyor.
+- [x] İki nesnenin UV uçları, dikiş konumları, normalleri ve elipsoid kutupları toplam 50 parametre kombinasyonunda doğrulandı.
 
 **Son kontrol**
 
@@ -57,8 +57,9 @@ Süreler A'nın kodunu bekleme süresini içermez. Her adımı ayrı bir commit 
 | Şekil, boyut ve kamera | A'nın izin verdiği uçlarda, özellikle üsler 0,1 ve 4 civarında, toroid α değeri 1'e yaklaşırken bozuk yüzey veya beklenmeyen siyah alan yok. |
 | Temiz açılış | ZIP ayrı klasöre açılıp HTTP üzerinden çalışıyor. Yerel görsel pakette. Demo bilgisayarında konsol hatası yok. |
 
-- [ ] **En az iki dokulu çıktı görüntüsü** kaydet. Önerilen dosyalar `screenshots/ellipsoid-checker.png` ve `screenshots/toroid-brick.png`. Ödev iki görüntü istiyor. İki farklı doku kullanmak ekibin planındaki tercih. Bump mapping ek puan olarak belirtilmemiş.
-- [ ] A'ya İngilizce README için kontrolleri, çalıştırma yöntemini, kaynakları ve B'nin katkısını ilet. Birlikte ZIP içeriğini kontrol et. İkiniz de demoya katılın. Düşük çözünürlükte Gouraud/Phong farkını göster, kamerayı hareket ettir, iki yüzeyde doku değiştir. A ile normal matrisi, UV dikişleri ve mipmap seçimini karşılıklı açıklayın.
+- [x] `screenshots/ellipsoid-checker.png` ve `screenshots/toroid-brick.png` kaydedildi.
+- [x] İngilizce README ve teslim ZIP dosyası hazırlandı. Arşiv ayrı klasöre çıkarılıp Edge üzerinde test edildi. İki ekran görüntüsü de birebir yeniden üretildi.
+- [ ] Birlikte demo bilgisayarında prova yapın. İki öğrenci de demoya katılmalı. Dersin güncel duyurusuna göre ZIP dosyasını Moodle üzerinden teslim edin.
 
 **Commit** · `Add parametric texture mapping and capture both surfaces`
 

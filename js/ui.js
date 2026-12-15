@@ -21,6 +21,9 @@ export function initUI(state, container, onChange) {
   form.innerHTML = `
     <fieldset id="surface"><legend>Surface</legend></fieldset>
     <fieldset id="shading"><legend>Shading</legend></fieldset>
+    <fieldset id="texture">
+      <legend><label><input type="checkbox" id="useTexture"> Texture mapping</label></legend>
+    </fieldset>
     <fieldset id="shape"><legend>Shape</legend></fieldset>
     <fieldset id="size"><legend>Bounding box</legend></fieldset>
     <fieldset id="resolution"><legend>Mesh resolution</legend></fieldset>
@@ -69,9 +72,10 @@ export function initUI(state, container, onChange) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     const value = document.createElement('output');
-    const initial = state[section][key];
+    const target = section ? state[section] : state;
+    const initial = target[key];
     input.type = 'range';
-    input.id = `${section}-${key}`;
+    input.id = section ? `${section}-${key}` : key;
     input.min = min;
     input.max = max;
     input.step = step;
@@ -81,7 +85,7 @@ export function initUI(state, container, onChange) {
     value.htmlFor.add(input.id);
     const format = (n) => n.toFixed(step < 1 ? 2 : 0);
     value.defaultValue = format(initial);
-    const setValue = bind(state[section], key, section !== 'material');
+    const setValue = bind(target, key, ['shape', 'size', 'resolution'].includes(section));
     input.addEventListener('input', () => {
       value.value = format(input.valueAsNumber);
       setValue(input.valueAsNumber);
@@ -94,6 +98,13 @@ export function initUI(state, container, onChange) {
   choices('#surface', 'object', ['ellipsoid', 'toroid']);
   choices('#shading', 'mode', ['wireframe', 'gouraud', 'phong']);
   const shininess = slider('#shading', 'material', 'shininess', 'Shininess', 1, 128, 1);
+  const textureGroup = form.querySelector('#texture');
+  const toggle = form.querySelector('#useTexture');
+  const setTextureEnabled = bind(state, 'useTexture', false);
+  toggle.defaultChecked = state.useTexture;
+  toggle.addEventListener('change', () => setTextureEnabled(toggle.checked));
+  choices('#texture', 'texture', ['checker', 'brick']);
+  slider('#texture', null, 'textureRepeat', 'Repeat', 1, 12, 1);
   slider('#shape', 'shape', 'e1', 'Profile ε₁', 0.1, 4, 0.05);
   slider('#shape', 'shape', 'e2', 'Outline ε₂', 0.1, 4, 0.05);
   const alpha = slider('#shape', 'shape', 'alpha', 'Ring α', 1.01, 4, 0.01);
@@ -107,6 +118,9 @@ export function initUI(state, container, onChange) {
   function updateVisibility() {
     alpha.hidden = state.object !== 'toroid';
     shininess.hidden = state.mode === 'wireframe';
+    textureGroup.hidden = state.mode === 'wireframe';
+    // A disabled fieldset keeps its first legend interactive, including the toggle.
+    textureGroup.disabled = !state.useTexture;
   }
   updateVisibility();
   form.addEventListener('reset', () => {

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Seamless fired clay brick</title>
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff2ce" stop-opacity=".5"/>
+      <stop offset=".07" stop-color="#ffe6c6" stop-opacity=".12"/>
+      <stop offset=".8" stop-color="#612925" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#361e23" stop-opacity=".5"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="brick">
+      <rect x="3" y="4" width="122" height="120" rx="7" stroke="#62382e" stroke-width="2"/>
+      <rect x="3" y="4" width="122" height="120" rx="7" fill="url(#edge)"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#fff2d2"/>
+  <use href="#brick" fill="#d66b46"/>
+  <use href="#brick" x="128" fill="#ac523a"/>
+  <use href="#brick" x="256" fill="#e88a56"/>
+  <use href="#brick" x="384" fill="#c16340"/>
+  <g transform="translate(-64 128)">
+    <use href="#brick" fill="#b85a42"/>
+    <use href="#brick" x="128" fill="#e99062"/>
+    <use href="#brick" x="256" fill="#c35032"/>
+    <use href="#brick" x="384" fill="#d77242"/>
+    <use href="#brick" x="512" fill="#b85a42"/>
+  </g>
+  <g transform="translate(0 256)">
+    <use href="#brick" fill="#db7445"/>
+    <use href="#brick" x="128" fill="#cb5b38"/>
+    <use href="#brick" x="256" fill="#ad533f"/>
+    <use href="#brick" x="384" fill="#ec9060"/>
+  </g>
+  <g transform="translate(-64 384)">
+    <use href="#brick" fill="#b44e34"/>
+    <use href="#brick" x="128" fill="#d27049"/>
+    <use href="#brick" x="256" fill="#ed9365"/>
+    <use href="#brick" x="384" fill="#c3563d"/>
+    <use href="#brick" x="512" fill="#b44e34"/>
+  </g>
+  <rect width="512" height="512" filter="url(#grain)" opacity=".24"/>
+</svg>

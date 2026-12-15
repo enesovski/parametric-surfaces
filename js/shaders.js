@@ -38,6 +38,25 @@ void illuminate(vec3 position, vec3 normal, out vec3 base, out vec3 specular) {
 }
 `;
 
+const shadedVertex = `${vertexHeader}
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec2 aUV;
+uniform mat3 uNormalMatrix;
+out vec2 vUV;
+`;
+
+const shadedFragment = `${fragmentHeader}
+in vec2 vUV;
+uniform sampler2D uTex;
+uniform bool uUseTexture;
+uniform float uRepeat;
+
+vec4 surfaceColor(vec3 base, vec3 specular) {
+  vec3 albedo = uUseTexture ? texture(uTex, vUV * uRepeat).rgb : vec3(1.0);
+  return vec4(base * albedo + specular, 1.0);
+}
+`;
+
 export const SHADERS = {
   wireframe: {
     vertex: `${vertexHeader}
@@ -51,41 +70,39 @@ void main() {
   },
 
   gouraud: {
-    vertex: `${vertexHeader}
-layout(location = 1) in vec3 aNormal;
-uniform mat3 uNormalMatrix;
+    vertex: `${shadedVertex}
 out vec3 vBase, vSpecular;
 ${lighting}
 void main() {
   vec4 position = uModelView * vec4(aPosition, 1.0);
   illuminate(position.xyz, uNormalMatrix * aNormal, vBase, vSpecular);
+  vUV = aUV;
   gl_Position = uProjection * position;
 }`,
-    fragment: `${fragmentHeader}
+    fragment: `${shadedFragment}
 in vec3 vBase, vSpecular;
 void main() {
-  fragColor = vec4(vBase + vSpecular, 1.0);
+  fragColor = surfaceColor(vBase, vSpecular);
 }`,
   },
 
   phong: {
-    vertex: `${vertexHeader}
-layout(location = 1) in vec3 aNormal;
-uniform mat3 uNormalMatrix;
+    vertex: `${shadedVertex}
 out vec3 vPosition, vNormal;
 void main() {
   vec4 position = uModelView * vec4(aPosition, 1.0);
   vPosition = position.xyz;
   vNormal = uNormalMatrix * aNormal;
+  vUV = aUV;
   gl_Position = uProjection * position;
 }`,
-    fragment: `${fragmentHeader}
+    fragment: `${shadedFragment}
 in vec3 vPosition, vNormal;
 ${lighting}
 void main() {
   vec3 base, specular;
   illuminate(vPosition, vNormal, base, specular);
-  fragColor = vec4(base + specular, 1.0);
+  fragColor = surfaceColor(base, specular);
 }`,
   },
 };
