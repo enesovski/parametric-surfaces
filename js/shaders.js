@@ -4,9 +4,88 @@
 // Phong:   lighting computed in the FRAGMENT shader, normal/position interpolated.
 // Keep these two paths separate (graded separately).
 
-// TODO(B)
+const vertexHeader = `#version 300 es
+layout(location = 0) in vec3 aPosition;
+uniform mat4 uModelView;
+uniform mat4 uProjection;
+`;
+
+const fragmentHeader = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+`;
+
+// Both modes use the same Phong reflection model, evaluated at different stages.
+// Keep specular separate so a surface texture can tint just the base color.
+const lighting = `
+uniform vec3 uLightPosition;
+uniform vec3 uLightAmbient, uLightDiffuse, uLightSpecular;
+uniform vec3 uMaterialAmbient, uMaterialDiffuse, uMaterialSpecular;
+uniform float uShininess;
+
+void illuminate(vec3 position, vec3 normal, out vec3 base, out vec3 specular) {
+  vec3 N = normalize(normal);
+  vec3 L = normalize(uLightPosition - position);
+  float diffuse = max(dot(N, L), 0.0);
+  base = uLightAmbient * uMaterialAmbient + diffuse * uLightDiffuse * uMaterialDiffuse;
+  specular = vec3(0.0);
+  if (diffuse > 0.0) {
+    vec3 V = normalize(-position);
+    vec3 R = reflect(-L, N);
+    float highlight = pow(max(dot(R, V), 0.0), uShininess);
+    specular = highlight * uLightSpecular * uMaterialSpecular;
+  }
+}
+`;
+
 export const SHADERS = {
-  wireframe: { vertex: '', fragment: '' },
-  gouraud: { vertex: '', fragment: '' },
-  phong: { vertex: '', fragment: '' },
+  wireframe: {
+    vertex: `${vertexHeader}
+void main() {
+  gl_Position = uProjection * (uModelView * vec4(aPosition, 1.0));
+}`,
+    fragment: `${fragmentHeader}
+void main() {
+  fragColor = vec4(0.95, 0.75, 0.58, 1.0);
+}`,
+  },
+
+  gouraud: {
+    vertex: `${vertexHeader}
+layout(location = 1) in vec3 aNormal;
+uniform mat3 uNormalMatrix;
+out vec3 vBase, vSpecular;
+${lighting}
+void main() {
+  vec4 position = uModelView * vec4(aPosition, 1.0);
+  illuminate(position.xyz, uNormalMatrix * aNormal, vBase, vSpecular);
+  gl_Position = uProjection * position;
+}`,
+    fragment: `${fragmentHeader}
+in vec3 vBase, vSpecular;
+void main() {
+  fragColor = vec4(vBase + vSpecular, 1.0);
+}`,
+  },
+
+  phong: {
+    vertex: `${vertexHeader}
+layout(location = 1) in vec3 aNormal;
+uniform mat3 uNormalMatrix;
+out vec3 vPosition, vNormal;
+void main() {
+  vec4 position = uModelView * vec4(aPosition, 1.0);
+  vPosition = position.xyz;
+  vNormal = uNormalMatrix * aNormal;
+  gl_Position = uProjection * position;
+}`,
+    fragment: `${fragmentHeader}
+in vec3 vPosition, vNormal;
+${lighting}
+void main() {
+  vec3 base, specular;
+  illuminate(vPosition, vNormal, base, specular);
+  fragColor = vec4(base + specular, 1.0);
+}`,
+  },
 };
