@@ -250,3 +250,39 @@ Muhtemel sorular:
 - [ ] Fare ile orbit / pan / zoom
 - [ ] Gouraud vs Phong farkını gösteren hazır ayar
 - [ ] Sınıf bilgisayarında / kendi laptopumuzda önceden test edildi
+
+---
+
+## 8. Güncel Durum ve Kalan İşler (15.12.2026)
+
+### 8.1 Puan tablosuna göre durum
+| Madde | Puan | Yazan | Durum |
+|---|---:|---|---|
+| Elipsoid + toroid | 30 | A | ✅ |
+| Wireframe / Gouraud / Phong | 15 | B | ✅ |
+| Boyut ve şekil kontrolleri (`ui.js`) | 15 | B | ✅ |
+| Doku eşleme (checker + brick, tekrar sayısı) + 2 görüntü | 30 | B | ✅ `screenshots/` |
+| Kamera (orbit, pan, zoom, reset) | 10 | B | ✅ |
+| README | — | B | ✅ |
+
+Bütün puanlı maddeler kodda var. Kalanlar doğrulama, demo hazırlığı ve teslim.
+
+**Yapılan temizlik:** Ödev PDF'i ve `CS465-Assignment3.zip` git takibinden çıkarıldı (dosyalar yerelde duruyor), `.gitignore` eklendi. `feature/geometry` dalındaki kullanılmayan doku kontrolleri commit'i (`a5858fe`) kaldırıldı.
+
+### 8.2 Kişi A
+- [ ] **B'nin kodunu öğren** (demoda sorulabilir): `ui.js` (planda A'nın işiydi!), `renderer.js` (VAO'lar, uniform'lar, normal matrisi, ışığın göz uzayına dönüşümü), `shaders.js` (Gouraud ve Phong farkı, doku rengi `(ambient + diffuse) * doku + specular`), `camera.js` (yaw/pitch/distance, pan, zoom), `texture.js` (mipmap, `REPEAT`, `UNPACK_FLIP_Y`).
+- [ ] **Tarayıcıda kendin dene:** 2 nesne × 3 mod × doku kapalı/checker/brick; uç değerler (e1, e2 = 0.1 ve 4; α = 1.01). Demoda ne göstereceğini bilmek için.
+- [ ] *(İsteğe bağlı)* Hazır şekil düğmeleri: küre, küp, silindir, oktahedron, yıldız; yuvarlak ve kare toroid.
+- [ ] *(İsteğe bağlı)* Elipsoidde u yönü 2π, v yönü π aralığını kapsadığı için dama kareleri yatayda ~2 kat uzun. İstenirse u yönündeki tekrar 2 katına çıkarılabilir.
+
+### 8.3 Kişi B
+- [ ] **A'nın kodunu öğren** (demoda sorulabilir): `superquadric.js` (`spow` neden gerekli, e1/e2'nin şekle etkisi, Barr normali ve e > 2'deki tekillik, dikişte köşe çoğaltma, toroidin bounding box hesabı), `math.js` (`lookAt`, `perspective`, normal matrisi), `main.js` (model matrisinin +z → +y dönüşümü).
+- [ ] README'deki `python -m http.server` komutu macOS'ta `python3` gerektirebilir; iki komutu da yaz.
+
+### 8.4 Birlikte
+- [ ] **Teslim tarihini teyit edin:** PDF'teki 22/11/2026 geçmişte kalıyor; demo günü ve Moodle saatini ders duyurusundan kontrol edin.
+- [ ] **Yapay zekâ kuralı:** Kodun bir kısmı yapay zekâ yardımıyla yazıldı. Ödev, dışarıdan alınan kodun başında kaynak belirtmeyi istiyor; dersin bu konudaki kuralına bakın ve gerekiyorsa README'de ve dosya başlarında belirtin.
+- [ ] **Teslim zip'ini yeniden oluşturun:** Yerel zip `974087f` anındaki dosyalardan yapıldı. Son `main`'den yeniden üretin; içinde `index.html`, `README.md`, `css/`, `js/`, `textures/`, `screenshots/` olsun; `plan*.md`, `CLAUDE.md`, PDF olmasın. Ayrı bir klasöre açıp `python3 -m http.server` ile çalıştırın, konsolda hata olmamalı.
+- [ ] **Demo provası** (demo yapılacak bilgisayarda): §7'deki kontrol listesi. Özellikle düşük çözünürlükte (16 × 8, shininess 96) Gouraud/Phong farkı ve iki nesnede doku değişimi.
+- [ ] **Karşılıklı anlatım:** Her biriniz kendi kodunu diğerine 15–20 dakikada anlatsın; §7'deki soruları birbirinize sorun.
+- [ ] Moodle'a kimin yükleyeceğine karar verin; ikiniz de demoda olmalısınız.

@@ -1,0 +1,4 @@
+# Assignment handout and build artifacts (the submission zip is rebuilt from main)
+*.pdf
+*.zip
+.DS_Store
